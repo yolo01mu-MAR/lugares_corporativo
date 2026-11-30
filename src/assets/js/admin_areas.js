@@ -201,9 +201,27 @@ document.getElementById("btn-nueva-area-panel")
         // NUEVA ÁREA: entrar / salir / resumen
         // =========================================================
         function actualizarResumenNueva() {
+
             const total = celdasNuevas.size;
+            const deshabilitado = total === 0;
+
             resumenCeldas.textContent = `${total} celdas`;
-            btnGuardarArea.disabled = total === 0;
+
+            // Controlar el botón directamente.
+            btnGuardarArea.disabled = deshabilitado;
+
+            // Sincronizar el estado visual de Vuetify.
+            btnGuardarArea.classList.toggle(
+                "v-btn--disabled",
+                deshabilitado
+            );
+
+            btnGuardarArea.setAttribute(
+                "aria-disabled",
+                String(deshabilitado)
+            );
+
+            btnGuardarArea.tabIndex = deshabilitado ? -1 : 0;
         }
 
         function entrarNuevaArea() {

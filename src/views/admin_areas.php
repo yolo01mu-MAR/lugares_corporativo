@@ -243,7 +243,7 @@ include __DIR__ . '/../../includes/header.php';
                             <strong id="resumen-celdas">0 celdas</strong>
                         </div>
 
-                        <v-btn id="btn-guardar-area" color="success" block size="large" disabled>
+                        <v-btn id="btn-guardar-area" color="success" block size="large">
                             <v-icon start>mdi-content-save</v-icon>
                             Guardar área
                         </v-btn>
