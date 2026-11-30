@@ -1,0 +1,221 @@
+:root {
+    /* ==========================================
+       1. COLORES PRINCIPALES Y DE MARCA
+       ========================================== */
+    --principal: #FF9A00;       
+    --secundario: #EE6200; 
+    --accent: #F7D794;       
+    --danger: #FBA17E;        
+    
+    /* ==========================================
+       2. TONOS PARA FONDOS 
+       ========================================== */
+    --fondo-principal: #f8fafc;       /* Fondo general de la aplicación */
+    --fondo-tarjeta: #ffffff;         /* Fondo para contenedores, cards y modales */
+    --fondo-secundario: #f1f5f9;     /* Fondo para barras laterales, inputs o filas alternas */
+    --fondo-hover: #e2e8f0;           /* Fondo al pasar el cursor (efecto hover) */
+
+    /* ==========================================
+       3. TEXTOS Y BORDES
+       ========================================== */
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+
+    /* ==========================================
+       4. TIPOGRAFÍA Y TAMAÑOS
+       ========================================== */
+    --font-tipografia: 'Inter', system-ui, -apple-system, sans-serif;
+    --text-notas: 0.75rem;          /* 12px - Notas  */
+    --text-input: 0.75rem;          /* 12px - inputs  */
+    --text-boton: 0.875rem;         /* 14px - botones */
+    --text-parrafo: 1rem;          /* 16px - Párrafos  */
+    --text-tarjeta: 1.125rem;      /* 18px - cards o tarjetas */
+    --text-subtitulo: 1.25rem;     /* 20px - Subtítulos principales */
+    --text-titulo: 1.5rem;         /* 24px - Títulos  */
+
+    /* ==========================================
+       5. ESTATUS DE ASIENTOS (Plano de Oficina)
+       ========================================== */
+    --asiento-libre: #10b981;       /* Verde esmeralda (Disponible) */
+    --asiento-ocupado: #ef4444;     /* Rojo alerta (Ocupado / Ya apartado) */
+    --asiento-seleccionado: #3b82f6;/* Azul brillante (Marcado por el usuario actual) */
+    --asiento-desactivado: #94a3b8; /* Gris (Inhabilitado en el plano) */
+
+    /* ==========================================
+       6. COLORES DE BOTONES CRUD
+       ========================================== */
+    --btn-guardar-bg: #10b981;      /* Verde para crear/guardar */
+    --btn-actualizar-bg: #f59e0b;   /* Ámbar/Naranja para editar/actualizar */
+    --btn-eliminar-bg: #ef4444;     /* Rojo para borrar/eliminar */
+    --btn-cancelar-bg: #64748b;     /* Gris para cancelar o limpiar */
+
+    /* ==========================================
+       7. ICONOS
+       ========================================== */
+    --color-icono: #64748b;         /* Color por defecto para iconos secundarios */
+    --color-icono-activo: #FF9A00;  /* Color activo o principal para iconos */
+}
+
+body {
+    font-family: var(--font-tipografia);
+    background-color: var(--fondo-principal);
+}
+
+/* ==========================================
+   8. CLASES PARA BOTONES Y ACCIONES (CRUD)
+   ========================================== */
+.btn-base {
+    font-size: var(--text-boton);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+.btn-base:active {
+    transform: scale(0.98);
+}
+
+.btn-save, .btn-agregar {
+    background-color: var(--btn-guardar-bg);
+    color: #ffffff;
+}
+.btn-save:hover, .btn-agregar:hover {
+    filter: brightness(0.9);
+}
+
+.btn-edit, .btn-actualizar {
+    background-color: var(--btn-actualizar-bg);
+    color: #ffffff;
+}
+.btn-edit:hover, .btn-actualizar:hover {
+    filter: brightness(0.9);
+}
+
+.btn-delete, .btn-eliminar {
+    background-color: var(--btn-eliminar-bg);
+    color: #ffffff;
+}
+.btn-delete:hover, .btn-eliminar:hover {
+    filter: brightness(0.9);
+}
+
+.btn-cancel, .btn-limpiar {
+    background-color: var(--btn-cancelar-bg);
+    color: #ffffff;
+}
+.btn-cancel:hover, .btn-limpiar:hover {
+    filter: brightness(0.9);
+}
+.btn-cerrarSesion {
+    background-color: var(--btn-eliminar-bg);
+    color: #ffffff;
+}
+.btn-cerrarSesion:hover {
+    filter: brightness(0.9);
+}
+
+/* ==========================================
+   9. ESTILOS PARA LOS ASIENTOS DEL PLANO
+   ========================================== */
+.asiento {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: var(--text-notas);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.asiento.libre {
+    background-color: var(--asiento-libre);
+    color: white;
+}
+
+.asiento.ocupado {
+    background-color: var(--asiento-ocupado);
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.asiento.seleccionado {
+    background-color: var(--asiento-seleccionado);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+
+/* =====================================
+   MIS RESERVAS
+===================================== */
+
+.resumen-card {
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resumen-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Tabla de reservas */
+
+.tabla-reservas {
+    width: 100%;
+}
+
+.tabla-reservas table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.tabla-reservas thead {
+    background: #f5f6f8;
+}
+
+.tabla-reservas th {
+    height: 54px !important;
+    padding: 0 20px !important;
+    text-align: left !important;
+    white-space: nowrap;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #52606d;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-reservas td {
+    height: 62px !important;
+    padding: 0 20px !important;
+    white-space: nowrap;
+    font-size: 14px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.tabla-reservas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-reservas tbody tr:hover {
+    background: #f8fafc;
+}
+
+@media (max-width: 600px) {
+    .tabla-reservas {
+        overflow-x: auto;
+    }
+}
