@@ -1,3 +1,33 @@
+# Dependencias
 /vendor/
+
+# Configuracion privada
 /config/config.php
+/config/local.php
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Bases de datos
+*.sql
+*.sql.gz
+*.sqlite
+*.db
+*.dump
+
+# Respaldos
+*.zip
+*.bak
+*.log
+/backups/
+/respaldos/
+
+# Archivos operativos
+/uploads/
+/public/uploads/
+/public/pass.php
+
+# Archivos del sistema
 Thumbs.db
+.DS_Store
