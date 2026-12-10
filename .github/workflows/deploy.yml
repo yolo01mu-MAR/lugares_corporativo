@@ -1,3 +1,4 @@
+
 name: Deploy Sistema Salas
 
 on:
@@ -12,20 +13,28 @@ concurrency:
 
 jobs:
   deploy:
+    name: Actualizar servidor Debian
     runs-on: ubuntu-latest
 
     steps:
-      - name: Desplegar por SSH
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          port: ${{ secrets.DEPLOY_PORT }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          script: |
-            set -e
-            cd /var/www/html/sistema-salas
-            git fetch origin main
-            git checkout main
-            git pull --ff-only origin main
-            echo "Despliegue terminado correctamente"
+
+      - name: Preparar llave SSH
+        env:
+          SSH_KEY_B64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
+        run: |
+          set -e
+
+          if [ -z "$SSH_KEY_B64" ]; then
+            echo "ERROR: El secreto está vacío."
+            exit 1
+          fi
+
+          printf '%s' "$SSH_KEY_B64" \
+            | tr -d '[:space:]' \
+            | base64 --decode > "$RUNNER_TEMP/deploy_key"
+
+          chmod 600 "$RUNNER_TEMP/deploy_key"
+
+          ssh-keygen -y -f "$RUNNER_TEMP/deploy_key" > /dev/null
+
+          echo "Llave SSH validada correctamente."
