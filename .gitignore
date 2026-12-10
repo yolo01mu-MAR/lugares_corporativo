@@ -1,33 +1,61 @@
+
 # Dependencias
 /vendor/
 
-# Configuracion privada
+# Configuraciones privadas
 /config/config.php
 /config/local.php
 .env
 .env.*
 !.env.example
+
+# Entorno de desarrollo
 .vscode/
+.idea/
 
 # Bases de datos
 *.sql
 *.sql.gz
 *.sqlite
+*.sqlite3
 *.db
 *.dump
 
-# Respaldos
+# Archivos comprimidos
 *.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# Respaldos y registros
 *.bak
 *.log
+*.tmp
+*.old
 /backups/
 /respaldos/
+
+# Certificados y claves privadas
+*.pem
+*.cer
+*.crt
+*.pfx
+*.p12
+*.key
 
 # Archivos operativos
 /uploads/
 /public/uploads/
-/public/pass.php
+/public/img/plano.png
 
-# Archivos del sistema
+# Herramientas locales y diagnóstico
+/public/pass.php
+/public/diagnostico-php.php
+/bin/probar-correo.php
+/preparar-local.ps1
+
+# Archivos del sistema operativo
 Thumbs.db
 .DS_Store
+desktop.ini
