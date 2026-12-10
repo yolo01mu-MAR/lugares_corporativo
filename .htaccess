@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+RewriteCond %{HTTP:Authorization} ^(.+)$
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%1]
+
+RewriteRule ^(?:public)(?:/|$) - [L]
+RewriteRule ^$ public/ [R=302,L]
+RewriteRule ^ - [F,L]
