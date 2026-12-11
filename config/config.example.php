@@ -1,35 +1,43 @@
+
 <?php
-  date_default_timezone_set('America/Mexico_City');
-  define( 'DB_HOST', 'localhost' );          // Set database host
-  define( 'DB_USER', 'root' );             // Set database user
-  define( 'DB_PASS', '*****' );             // Set database password
-  define( 'DB_NAME', 'db_pruebas' );        // Set database name
+declare(strict_types=1);
 
-    // Configuración de aplicación.
-    define('APP_NAME', 'Sistema de Salas');
-    define('APP_BASE_PATH', '/sistema-salas');
-    define('APP_DOMAIN', '');
+return [
 
-    // Detectar entorno por dominio.
-    $host = strtolower($_SERVER['HTTP_HOST'] ?? 'localhost');
+    // BASE DE DATOS
+    'DB_HOST'     => '',
+    'DB_PORT'     => '3306',
+    'DB_NAME'     => '',
+    'DB_USER'     => '',
+    'DB_PASSWORD' => '',
 
-    // Quitar puerto si existe.
-    $host = explode(':', $host)[0];
+    // CONFIGURACION DE LA APLICACION
+    'APP_ORIGIN'   => '',
+    'CORS_ORIGINS' => '',
+    'COOKIE_SECURE' => 'true',
 
-    define(
-        'APP_PRODUCCION',
-        $host === ''
-    );
+    // REGLAS DE NEGOCIO
+    'ZONA_HORARIA' => 'America/Mexico_City',
+    'HORA_LIBERACION' => '19',
+    'RESERVAR_MANANA_ANTES_DE_LIBERACION' => 'false',
 
-    // Generar rutas internas.
-    function appUrl(string $ruta = ''): string
-    {
-        return APP_BASE_PATH . '/' . ltrim($ruta, '/');
-    }
+    // REGISTRO Y ADMINISTRACION
+    'CODIGO_REGISTRO' => '',
+    'BOOTSTRAP_ADMIN_EMAIL' => '',
+    'BOOTSTRAP_ADMIN_PASSWORD' => '',
 
-    // Generar rutas públicas.
-    function appPublicUrl(string $ruta = ''): string
-    {
-        return APP_DOMAIN . '/' . ltrim($ruta, '/');
-    }
-?>
+    // MICROSOFT 365
+    'MS365_TENANT_ID' => '',
+    'MS365_CLIENT_ID' => '',
+    'MS365_CLIENT_SECRET' => '',
+    'MS365_MAILBOX' => '',
+    'MS365_MAIL_FROM' => '',
+    'MS365_MAIL_NAME' => 'Reserva de Lugares - Le Roy',
+
+    // REGISTRO OTP
+    'REGISTRO_DOMINIO' => 'leroy.com.mx',
+    'OTP_EXPIRACION_MINUTOS' => '10',
+    'OTP_MAX_INTENTOS' => '3',
+    'OTP_REENVIO_SEGUNDOS' => '60',
+
+];

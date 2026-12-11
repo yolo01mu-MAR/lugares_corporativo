@@ -1,0 +1,40 @@
+
+name: Deploy Sistema Salas
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-sistema-salas-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Actualizar servidor Debian
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Preparar llave SSH
+        env:
+          SSH_KEY_B64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
+        run: |
+          set -e
+
+          if [ -z "$SSH_KEY_B64" ]; then
+            echo "ERROR: El secreto está vacío."
+            exit 1
+          fi
+
+          printf '%s' "$SSH_KEY_B64" \
+            | tr -d '[:space:]' \
+            | base64 --decode > "$RUNNER_TEMP/deploy_key"
+
+          chmod 600 "$RUNNER_TEMP/deploy_key"
+
+          ssh-keygen -y -f "$RUNNER_TEMP/deploy_key" > /dev/null
+
+          echo "Llave SSH validada correctamente."

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reserva de Lugares</title>
+  <meta name="description" content="Reserva tu lugar de trabajo directamente sobre el plano de la oficina.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/leroy.css">
+  <script type="module" src="js/app.js?v=5.1"></script>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="cargando" class="cargando" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>Cargando…</span>
+  </div>
+
+  <!-- Acceso -->
+  <main id="vista-acceso" class="acceso" hidden>
+    <section class="acceso-intro" aria-hidden="true">
+      <div class="acceso-plano"><img src="img/plano.png" alt=""></div>
+    </section>
+
+    <section class="acceso-panel">
+      <div class="marca">
+        <img src="img/logo-leroy.png" alt="Le Roy" class="logo-leroy">
+        <div>
+          <h1>Reserva de Lugares</h1>
+          <p>Elige dónde trabajar, directo sobre el plano.</p>
+        </div>
+      </div>
+
+      <div class="pestanas" role="tablist">
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
+        <button type="button" role="tab" id="tab-registro" aria-selected="false" aria-controls="form-registro">Crear cuenta</button>
+      </div>
+
+      <form id="form-login" class="formulario" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <label>Correo
+          <input name="email" type="email" autocomplete="username" required>
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primario btn-bloque">Entrar y elegir lugar</button>
+      </form>
+
+      <form id="form-registro" class="formulario" role="tabpanel" aria-labelledby="tab-registro" novalidate hidden>
+        <label>Nombre
+          <input name="nombre" type="text" autocomplete="name" maxlength="80" required>
+        </label>
+        <label>Correo
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Contraseña <small>mínimo 8 caracteres</small>
+          <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label id="campo-codigo">Código de verificación <small>enviado a tu correo corporativo</small>
+          <input name="codigo" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="button" id="enviar-codigo" class="btn btn-primario btn-bloque">Enviar código</button>
+        <p id="estado-codigo" role="status"></p>
+        <button type="submit" class="btn btn-primario btn-bloque">Verificar y crear cuenta</button>
+      </form>
+
+      <ul class="reglas-breves" id="reglas-acceso"></ul>
+    </section>
+  </main>
+
+  <!-- Aplicación -->
+  <div id="vista-app" class="app" hidden>
+    <header class="barra">
+      <div class="marca marca-chica">
+        <img src="img/logo-leroy.png" alt="Le Roy" class="logo-leroy">
+        <strong>Reserva de Lugares</strong>
+      </div>
+      <div class="barra-usuario">
+        <span class="avatar" id="avatar" aria-hidden="true"></span>
+        <span id="nombre-usuario" class="nombre-usuario"></span>
+        <button type="button" class="btn btn-fantasma" id="btn-salir">Salir</button>
+      </div>
+    </header>
+
+    <div class="contenido">
+      <aside class="panel" aria-label="Reserva">
+        <nav class="nav-leroy" aria-label="Navegación">
+          <a href="#fechas" aria-current="page">Reservar asiento</a>
+          <a href="#tarjeta-mi-lugar">Mi reserva del día</a>
+          <a href="admin.html" id="nav-admin" hidden>Administración y planos</a>
+        </nav>
+        <section class="tarjeta">
+          <h2 class="tarjeta-titulo">¿Qué día vienes?</h2>
+          <div class="fechas" id="fechas" role="radiogroup" aria-label="Fecha de la reserva"></div>
+          <p class="nota" id="nota-ventana"></p>
+        </section>
+
+        <section class="tarjeta" id="tarjeta-mi-lugar" aria-live="polite"></section>
+
+        <section class="tarjeta" id="tarjeta-seleccion" aria-live="polite" hidden></section>
+
+        <section class="tarjeta">
+          <h2 class="tarjeta-titulo">Zonas</h2>
+          <ul class="zonas" id="zonas"></ul>
+        </section>
+
+        <details class="tarjeta reglas">
+          <summary>Reglas de reserva</summary>
+          <ul id="reglas-app"></ul>
+        </details>
+      </aside>
+
+      <section class="plano-area" aria-label="Plano de la oficina">
+        <div class="plano-barra">
+          <ul class="leyenda" id="leyenda"></ul>
+          <div class="zoom" role="group" aria-label="Zoom del plano">
+            <button type="button" class="btn btn-icono" id="zoom-menos" aria-label="Alejar">−</button>
+            <button type="button" class="btn btn-icono btn-ajustar" id="zoom-ajustar">Ajustar</button>
+            <button type="button" class="btn btn-icono" id="zoom-mas" aria-label="Acercar">+</button>
+          </div>
+        </div>
+        <div class="plano-scroll" id="plano-scroll">
+          <div class="plano-lienzo" id="plano-lienzo">
+            <svg id="plano" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Lugares de trabajo"></svg>
+          </div>
+        </div>
+        <p class="plano-ayuda">Toca un lugar verde para reservarlo. Arrastra para moverte por el plano.</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
