@@ -34,6 +34,7 @@ final class MailService
 
     public function enviar(string $destino, string $asunto, string $html): void
     {
+        error_log('[OTP-MAIL] Iniciando servicio de correo.');
         if (!extension_loaded('curl')) throw new \RuntimeException('Activa la extensión PHP curl.');
         $tenant = $this->config('MS365_TENANT_ID');
         $client = $this->config('MS365_CLIENT_ID');
@@ -48,6 +49,7 @@ final class MailService
             ['Content-Type: application/x-www-form-urlencoded'], 200);
         $token = json_decode($raw, true)['access_token'] ?? null;
         if (!is_string($token) || $token === '') throw new \RuntimeException('Microsoft no devolvió un token válido.');
+        error_log('[OTP-MAIL] Token de Microsoft obtenido correctamente.');
         $payload = ['message'=>['subject'=>$asunto,'body'=>['contentType'=>'HTML','content'=>$html],
             'from'=>['emailAddress'=>['address'=>$from]],
             'replyTo'=>[['emailAddress'=>['address'=>$from]]],
@@ -55,5 +57,6 @@ final class MailService
         $this->request('https://graph.microsoft.com/v1.0/users/'.rawurlencode($mailbox).'/sendMail',
             json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             ['Authorization: Bearer '.$token,'Content-Type: application/json'], 202);
+        error_log('[OTP-MAIL] Microsoft Graph aceptó el envío HTTP 202.');
     }
 }

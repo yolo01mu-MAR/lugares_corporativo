@@ -193,6 +193,10 @@ final class RegistroOtpService
         }
 
         // Enviar el código únicamente a usuarios nuevos.
+        error_log($exists
+            ? "[OTP] Usuario existente. Envío omitido."
+            : "[OTP] Usuario nuevo. Iniciando envío.");
+
         if (!$exists) {
 
             try {
@@ -305,13 +309,6 @@ final class RegistroOtpService
 
                 // Registrar en el log habitual de PHP.
                 error_log($mensaje);
-
-                // Log adicional para diagnóstico local.
-                error_log(
-                    $mensaje,
-                    3,
-                    'C:/xampp/apache/logs/registro-otp.log'
-                );
 
                 // Invalidar el código si el envío falla.
                 $this->q(
