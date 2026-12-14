@@ -4,6 +4,17 @@ namespace App\Services;
 
 final class MailService
 {
+    private function debug(string $etapa, string $mensaje): void
+    {
+        $clave = $_ENV['OTP_DEBUG_KEY'] ?? '';
+        $recibida = $_SERVER['HTTP_X_OTP_DEBUG_KEY'] ?? '';
+        if (is_string($clave) && strlen($clave) >= 32 && is_string($recibida)
+            && hash_equals($clave, $recibida) && !headers_sent()) {
+            header('Cache-Control: no-store');
+            header('X-OTP-' . $etapa . ': ' . $mensaje);
+        }
+    }
+
     private function config(string $key): string
     {
         $value = trim($_ENV[$key] ?? '');
@@ -35,6 +46,7 @@ final class MailService
     public function enviar(string $destino, string $asunto, string $html): void
     {
         error_log('[OTP-MAIL] Iniciando servicio de correo.');
+        $this->debug('03', 'Servicio de correo iniciado');
         if (!extension_loaded('curl')) throw new \RuntimeException('Activa la extensión PHP curl.');
         $tenant = $this->config('MS365_TENANT_ID');
         $client = $this->config('MS365_CLIENT_ID');
@@ -50,6 +62,7 @@ final class MailService
         $token = json_decode($raw, true)['access_token'] ?? null;
         if (!is_string($token) || $token === '') throw new \RuntimeException('Microsoft no devolvió un token válido.');
         error_log('[OTP-MAIL] Token de Microsoft obtenido correctamente.');
+        $this->debug('04', 'Token Microsoft obtenido');
         $payload = ['message'=>['subject'=>$asunto,'body'=>['contentType'=>'HTML','content'=>$html],
             'from'=>['emailAddress'=>['address'=>$from]],
             'replyTo'=>[['emailAddress'=>['address'=>$from]]],
@@ -58,5 +71,6 @@ final class MailService
             json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
             ['Authorization: Bearer '.$token,'Content-Type: application/json'], 202);
         error_log('[OTP-MAIL] Microsoft Graph aceptó el envío HTTP 202.');
+        $this->debug('05', 'Microsoft Graph HTTP 202');
     }
 }

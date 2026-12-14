@@ -15,6 +15,17 @@ final class RegistroOtpService
     ) {
     }
 
+    private function debug(string $etapa, string $mensaje): void
+    {
+        $clave = $_ENV['OTP_DEBUG_KEY'] ?? '';
+        $recibida = $_SERVER['HTTP_X_OTP_DEBUG_KEY'] ?? '';
+        if (is_string($clave) && strlen($clave) >= 32 && is_string($recibida)
+            && hash_equals($clave, $recibida) && !headers_sent()) {
+            header('Cache-Control: no-store');
+            header('X-OTP-' . $etapa . ': ' . $mensaje);
+        }
+    }
+
     private function email(mixed $v): string
     {
         $e = is_string($v) ? strtolower(trim($v)) : '';
@@ -64,6 +75,8 @@ final class RegistroOtpService
 
     public function solicitar(array $d): array
     {
+        $this->debug('Version', 'V5.1.2');
+        $this->debug('00', 'Solicitud recibida');
         $e = $this->email($d['email'] ?? null);
 
         $code = str_pad(
@@ -197,6 +210,9 @@ final class RegistroOtpService
             ? "[OTP] Usuario existente. Envío omitido."
             : "[OTP] Usuario nuevo. Iniciando envío.");
 
+        $this->debug('01', 'Solicitud procesada');
+        $this->debug('02', $exists ? 'Usuario existente' : 'Usuario nuevo');
+
         if (!$exists) {
 
             try {
@@ -309,6 +325,7 @@ final class RegistroOtpService
 
                 // Registrar en el log habitual de PHP.
                 error_log($mensaje);
+                $this->debug('Error', 'Fallo en servicio de correo');
 
                 // Invalidar el código si el envío falla.
                 $this->q(
